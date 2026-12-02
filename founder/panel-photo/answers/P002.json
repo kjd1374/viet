@@ -1,0 +1,13 @@
+{
+  "id": "P002",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "I get clothes from Guangzhou for a fraction of Korean wholesale, and my followers won't pay Korean prices. 199,000 dong a month is a big bite of what I earn, and I can't spend that on photos for clothes I'm not even sure I can sell.",
+  "objection": "If the AI model photo doesn't look like the real piece, my customers will complain to me, not to the app. My sales run on friends and followers trusting me, and one bad photo can cost me more than I made on it. On top of that I'd pay 50% up front and wait two weeks.",
+  "would_change_my_mind": "Let me try a few AI photos free and put them next to the real garment, and show me Korean items whose final landed price is close enough to Guangzhou that I can still mark them up for my followers.",
+  "price_too_cheap": 20000,
+  "price_cheap": 49000,
+  "price_expensive": 99000,
+  "price_too_expensive": 150000
+}

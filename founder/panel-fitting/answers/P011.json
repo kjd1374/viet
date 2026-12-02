@@ -1,0 +1,13 @@
+{
+  "id": "P011",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Mình là CTV, không ôm hàng, bán bằng ảnh nhà cung cấp trên live mỗi tối. Ngồi xếp đồ phối trên bảng hay trả 199k để AI mặc thử thì không giúp mình bán thêm, còn đặt cọc 50% rồi chờ 2 tuần là mình phải ôm hàng, không hợp cách mình làm.",
+  "objection": "Không biết mẫu nào đang bán chạy. Mình cần biết cái gì khách Việt đang săn chứ không cần tự phối đồ; với lại phải cọc trước mà chưa chắc bán được thì lỗ vốn.",
+  "would_change_my_mind": "Nếu app cho biết mẫu nào đang bán chạy ở Việt Nam kèm ảnh thật được phép dùng để đăng bán, và cho đặt lẻ khi khách đã chốt đơn thì mình sẽ thử.",
+  "price_too_cheap": 29000,
+  "price_cheap": 69000,
+  "price_expensive": 149000,
+  "price_too_expensive": 199000
+}

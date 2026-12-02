@@ -1,0 +1,13 @@
+{
+  "id": "P017",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "timing",
+  "reason": "Mình nhận đơn khách trước rồi mới đặt hàng, mà ở đây chốt chủ nhật rồi thêm 2 tuần mới tới HCM, khách đặt thứ hai là phải chờ gần 3 tuần. Khách Shopee, TikTok không chờ nổi, họ hủy đơn rồi qua shop khác. App xem đồ thì mình dùng miễn phí cho vui, còn đặt hàng và trả 199k/tháng thì không.",
+  "objection": "Chờ lâu quá, khách bỏ đi trong lúc chờ. Lại còn phải cọc 50% trước bằng tiền của mình khi hàng chưa về, nếu khách hủy thì mình ôm hàng.",
+  "would_change_my_mind": "Có sẵn hàng ở kho HCM để giao trong 2-3 ngày, hoặc cho mình bán theo ảnh rồi đặt từng món không cần cọc.",
+  "price_too_cheap": 20000,
+  "price_cheap": 49000,
+  "price_expensive": 99000,
+  "price_too_expensive": 150000
+}

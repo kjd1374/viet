@@ -1,0 +1,13 @@
+{
+  "id": "P005",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "quality",
+  "reason": "Nếu ảnh AI mặc đồ mà khác hàng thật, khách Shopee của mình sẽ đánh giá 1 sao và đòi trả hàng, shop nhỏ như mình không chịu nổi. Mình chưa từng lấy hàng ở chỗ này, nên chưa có lý do gì để trả tiền tháng cho ảnh, mình chỉ xem thử phần miễn phí thôi.",
+  "objection": "Ảnh AI đẹp hơn đồ thật thì khách khiếu nại, mà hàng Đông Đại Môn qua đây còn 2 tuần và giá cao hơn nguồn Quảng Châu mình quen.",
+  "would_change_my_mind": "Đặt thử vài món, nhận hàng thật về so với ảnh AI thấy giống y, và cho dùng miễn phí ảnh cho vài set đầu.",
+  "price_too_cheap": 30000,
+  "price_cheap": 79000,
+  "price_expensive": 149000,
+  "price_too_expensive": 249000
+}

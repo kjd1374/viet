@@ -1,0 +1,13 @@
+{
+  "id": "P007",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "Tôi bán theo giá, khách của tôi so từng chục nghìn. Hàng Đông Dae Mun cộng phí ship theo cân cộng 10% chắc chắn đắt hơn hàng Quảng Châu tôi lấy qua 1688, nên ảnh AI đẹp mấy tôi cũng không bán được giá đó.",
+  "objection": "Hàng về sai size hoặc lỗi thì ai chịu? Tôi đã cọc 50% rồi, khách của tôi thì đã đợi 2 tuần, nếu hàng lỗi tôi mất cả tiền lẫn khách. Không thấy ghi gì về đổi trả.",
+  "would_change_my_mind": "Cam kết rõ ràng: hàng lỗi hoặc sai size thì hoàn tiền hoặc đổi, và có vài mẫu giá ngang hàng Quảng Châu để tôi thử bán trước.",
+  "price_too_cheap": 20000,
+  "price_cheap": 49000,
+  "price_expensive": 99000,
+  "price_too_expensive": 150000
+}

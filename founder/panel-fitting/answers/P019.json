@@ -1,0 +1,13 @@
+{
+  "id": "P019",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "Mình làm CTV, không ôm hàng, không có vốn để cọc 50% rồi chờ 2 tuần. Hàng Quảng Châu trong nhóm Zalo rẻ hơn, về nhanh hơn, lại có sẵn ảnh để đăng luôn; còn đồ Hàn cộng ship với 10% phí thì giá bán ra khách mình khó chịu nổi.",
+  "objection": "Đặt cọc trước mà 2 tuần mới về, trend TikTok lúc đó đã qua rồi, khách hủy thì mình ôm lỗ. Mà mình đâu có thời gian xếp đồ phối, cần biết món nào đang bán chạy thôi.",
+  "would_change_my_mind": "Cho mình lấy ảnh đăng bán trước, khách chốt rồi mới đặt, không phải cọc từ tiền túi, kèm danh sách mẫu Hàn đang bán chạy mỗi tuần.",
+  "price_too_cheap": 20000,
+  "price_cheap": 49000,
+  "price_expensive": 99000,
+  "price_too_expensive": 150000
+}

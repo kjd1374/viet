@@ -1,0 +1,13 @@
+{
+  "id": "P009",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "나는 이미 쓰는 한국 구매대행이 있고, 밤마다 라이브에서 내가 직접 입어 보여 주며 판다. 'hàng Hàn' 손님은 AI 모델 사진을 보면 진짜 한국 물건인지부터 의심하는데, 처음 보는 앱에 선금 50%를 보내면서 갈아탈 이유가 아직 안 보인다.",
+  "objection": "이 사진을 내 가게에 써도 되는지, 그리고 AI가 입힌 사진이 실제로 받는 옷과 똑같은지. 사진과 다른 옷이 오면 라이브 손님 신뢰가 한 번에 무너진다.",
+  "would_change_my_mind": "선금 없이 소량 첫 주문을 받아 주고, 실제 도착한 옷과 사진이 같다는 걸 내가 직접 확인할 수 있으면 지금 대행과 비교해 보겠다.",
+  "price_too_cheap": 30000,
+  "price_cheap": 79000,
+  "price_expensive": 199000,
+  "price_too_expensive": 350000
+}

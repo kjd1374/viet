@@ -1,0 +1,13 @@
+{
+  "id": "P012",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "Tôi bán theo kiểu CTV, ảnh thì nhà cung cấp Quảng Châu cho free, nên trả 199k mỗi tháng chỉ để có ảnh AI là quá nặng với tôi khi chưa chắc có đơn. Hàng Đông Daemun cộng ship theo cân với phí 10% chắc chắn đắt hơn hàng Quảng Châu, khách tôi không trả nổi mức đó.",
+  "objection": "Phải đặt cọc 50% rồi chờ 2 tuần, trong khi tôi chỉ nhận đơn của khách trước rồi mới đặt hàng. Khách không chờ 2 tuần, và tôi không muốn ôm tiền cọc, cộng thêm phí tháng thì lãi chẳng còn bao nhiêu.",
+  "would_change_my_mind": "Nếu ảnh AI được tính theo bộ, chỉ trả khi khách đã chốt đơn (không phí tháng cố định), và giá cuối cùng không cao hơn hàng Quảng Châu quá 20-30%.",
+  "price_too_cheap": 20000,
+  "price_cheap": 49000,
+  "price_expensive": 99000,
+  "price_too_expensive": 150000
+}

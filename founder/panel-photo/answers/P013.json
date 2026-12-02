@@ -1,0 +1,13 @@
+{
+  "id": "P013",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "timing",
+  "reason": "Tôi là CTV, khách đặt hôm nay là muốn có hàng sớm; chốt đơn Chủ nhật rồi chờ thêm khoảng 2 tuần thì khách tôi đã mua chỗ khác rồi. Còn bỏ 199k mỗi tháng chỉ để có ảnh, trong khi các nguồn hàng Hàn tôi đang lấy cho ảnh miễn phí, thì tôi không thấy đáng.",
+  "objection": "Tôi phải tự ứng 50% tiền cọc trước khi khách trả, mà thu nhập tôi rất mỏng. Lỡ khách hủy hoặc hàng về không đúng size, đúng màu thì tôi ôm lỗ. Tôi cũng chưa rõ giá cuối cùng cộng ship với phí 10% có rẻ hơn bên order Hàn tôi đang dùng không.",
+  "would_change_my_mind": "Cho tôi dùng ảnh bán hàng miễn phí để đăng ngay, và chỉ đặt cọc sau khi khách tôi đã chuyển khoản; nếu có hàng sẵn ở HCM giao trong vài ngày thì tôi thử liền.",
+  "price_too_cheap": 20000,
+  "price_cheap": 49000,
+  "price_expensive": 99000,
+  "price_too_expensive": 150000
+}

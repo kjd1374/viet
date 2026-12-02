@@ -1,0 +1,13 @@
+{
+  "id": "P001",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "quality",
+  "reason": "My customers are friends and followers. If an AI model shows a fit or fabric that isn't what arrives, they complain to me directly and I lose them. I'd rather post the supplier's real photo or shoot it on myself than pay 199k a month for pictures I can't stand behind.",
+  "objection": "AI photos that look different from the real garment: the color, the drape and the length. With Dongdaemun clothes I haven't even touched yet, I can't check whether the picture is honest before I sell from it.",
+  "would_change_my_mind": "Seeing AI photos of the exact items I ordered side by side with the real piece when it arrives, and the two matching closely. A free trial month to test that on my own customers would help.",
+  "price_too_cheap": 29000,
+  "price_cheap": 69000,
+  "price_expensive": 149000,
+  "price_too_expensive": 249000
+}

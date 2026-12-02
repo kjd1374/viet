@@ -1,0 +1,13 @@
+{
+  "id": "P010",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "timing",
+  "reason": "Tôi bán live mỗi tối, khách hỏi hôm nay là muốn có hàng trong vài ngày; chờ chốt Chủ nhật rồi 2 tuần mới về thì khách đã mua chỗ khác. Mối quen của tôi giao nhanh, tôi không có lý do đổi.",
+  "objection": "Phải đặt cọc 50% cho một chỗ mới chưa từng làm ăn, rồi chờ gần 3 tuần mà không biết hàng thật có giống ảnh không. Trong lúc chờ, khách của tôi bỏ đi.",
+  "would_change_my_mind": "Cho tôi đặt thử 2-3 món không cần cọc, hoặc có hàng sẵn ở Sài Gòn giao trong 3-5 ngày, kèm người quen giới thiệu đã nhận hàng thật.",
+  "price_too_cheap": 29000,
+  "price_cheap": 59000,
+  "price_expensive": 129000,
+  "price_too_expensive": 199000
+}

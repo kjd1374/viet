@@ -1,0 +1,13 @@
+{
+  "id": "P011",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Tôi đã có mối order hàng Hàn và nhà cung cấp gửi sẵn ảnh, tối nào cũng live bán rồi. App này bắt tôi tự ngồi phối đồ và cọc 50% trước, mà tôi không ôm hàng, nên chưa thấy lý do gì để đổi.",
+  "objection": "Không có thời gian phối đồ, tôi chỉ cần biết mẫu nào đang bán chạy. Ảnh người mẫu AI 199k/tháng thì khách live có tin là hàng Hàn thật không, và cọc 50% chờ 2 tuần là tôi phải bỏ tiền ra trước.",
+  "would_change_my_mind": "Mỗi tuần có danh sách mẫu bán chạy kèm ảnh bán được ngay, cho đặt theo đơn khách (không cần cọc trước hoặc cọc ít) để tôi chỉ đặt khi đã chốt được khách.",
+  "price_too_cheap": 29000,
+  "price_cheap": 59000,
+  "price_expensive": 129000,
+  "price_too_expensive": 199000
+}
