@@ -192,6 +192,15 @@ PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.7 PYTORCH_MPS_LOW_WATERMARK_RATIO=0.5 \
   수정: appStore.saveMeta를 결정 저장과 같은 직렬 체인(writeChain)에 넣어 flush()가 설정까지 기다리게 함,
   e2e helpers의 waitForSave(page)로 "유지되는지" 보는 새로고침 앞에서 기다림. 오프라인 "새로고침 직전 동작" 시험은 일부러 안 기다림.
 
+## 공유 · 노트북 (2026-12-06)
+- `npm run share` (scripts/share.sh): `npm run build` → `vite preview` 4173 → cloudflared 무료 Quick Tunnel(*.trycloudflare.com) → 공유 주소 출력.
+  완성본만 공개(개발 서버 아님), caffeinate로 잠자기 방지, 주소 만들기 실패 시 3번 재시도. Ctrl+C로 종료. 주소는 매번 바뀜.
+  vite.config.ts preview.allowedHosts에 '.trycloudflare.com' 허용(Vite 8은 모르는 호스트를 막음).
+- 첫 시도는 "failed to parse quick Tunnel ID: invalid UUID length: 0"으로 실패, 재실행에 성공 → 재시도 넣음.
+  cloudflared 2026.5.0 설치됨(최신 2026.12.0). 계속 실패하면 `brew upgrade cloudflared` 검토.
+- 노트북 안내: docs/SHARE.md (보기만 = 공유 주소, 직접 실행 = clone → npm install → 상품 다시 크롤링 → publish_board → npm run dev).
+  public/catalog·in-sample은 저작권 때문에 GitHub에 안 올림.
+
 ## 실측 사이즈 기준 배치 (2026-10-19) — 사용자 요청: "사이즈 영역을 정하고 옷을 그 사이즈에 맞춰라"
 - 카페24 상세 페이지의 "사이즈 정보"(에디봇) 표가 HTML 글자로 있음 → crawl_cafe24.py가 파싱(총길이·어깨·가슴·소매·허리·엉덩이·허벅지·밑위·밑단, cm 단면).
   사이즈가 여러 개면 FREE→M→S 순으로 하나 고름. 이미 받은 상품은 `--update-sizes`로 표만 다시 읽음. 20개 모두 실측 있음.

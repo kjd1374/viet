@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc -p .",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "share": "bash scripts/share.sh"
   },
   "dependencies": {
     "idb": "^8.0.3",
