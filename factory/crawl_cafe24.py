@@ -140,13 +140,20 @@ def is_model_shot(img: Image.Image) -> bool:
     return skin.mean() > 0.04 and a.std() > 35
 
 
+def detail_images(page: str, site: str) -> list[str]:
+    """상세 설명(NNEditor) 이미지 주소. 예전엔 /web/upload/... 상대 주소, 2026-12 확인 시 cafe24img.poxo.com 절대 주소."""
+    urls = re.findall(r'src="((?:https?:)?(?://[^"/]+)?(?:/[^"/]+)*/web/upload/NNEditor/[^"]+\.(?:jpe?g|png|webp))"', page)
+    out = [("https:" + u) if u.startswith("//") else (site + u) if u.startswith("/") else u for u in urls]
+    return list(dict.fromkeys(out))
+
+
 def collect_model_photos(page: str, site: str, delay: float, want: int, out_dir: Path, pid: str) -> list[str]:
     """상세 이미지에서 모델 착용컷을 모아 골고루 want장 고른다 (비슷한 연속 컷이 몰리지 않게)."""
-    details = list(dict.fromkeys(re.findall(r'src="(/web/upload/NNEditor/[^"]+\.(?:jpe?g|png|webp))"', page)))
+    details = detail_images(page, site)
     found: list[Image.Image] = []
     for u in details:
         try:
-            im = Image.open(io.BytesIO(get(site + u, delay))).convert("RGB")
+            im = Image.open(io.BytesIO(get(u, delay))).convert("RGB")
         except Exception:  # noqa: BLE001
             continue
         if is_model_shot(im):
@@ -223,11 +230,11 @@ def main():
             price = re.search(r'product_price_text">\s*([\d,]+)', page)
             measure = parse_size_table(page)
             main_img = re.search(r'<meta property="og:image" content="([^"]*)"', page)
-            details = list(dict.fromkeys(re.findall(r'src="(/web/upload/NNEditor/[^"]+\.(?:jpe?g|png|webp))"', page)))
+            details = detail_images(page, site)
             best, best_score, tried = None, 0.0, 0
             for u in details:
                 try:
-                    im = Image.open(io.BytesIO(get(site + u, a.delay))).convert("RGB")
+                    im = Image.open(io.BytesIO(get(u, a.delay))).convert("RGB")
                 except Exception:  # noqa: BLE001
                     continue
                 tried += 1

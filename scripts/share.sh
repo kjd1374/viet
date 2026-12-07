@@ -40,7 +40,8 @@ for attempt in 1 2 3; do
   sleep 3
 done
 if [ -z "$URL" ]; then echo "주소를 못 만들었습니다. 잠시 뒤 다시 실행하세요. 기록: $LOG_DIR/tunnel.log"; exit 1; fi
-caffeinate -dims -w "$TUNNEL" &   # 공유하는 동안 잠자기 방지 (터널이 끝나면 같이 끝남)
+# 공유하는 동안 잠자기 방지 (터널이 끝나면 같이 끝남). caffeinate는 맥 전용이라 Windows·리눅스에서는 건너뜀
+if command -v caffeinate >/dev/null; then caffeinate -dims -w "$TUNNEL" & fi
 
 echo
 echo "  공유 주소:  $URL"
