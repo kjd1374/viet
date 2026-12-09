@@ -9,6 +9,8 @@ import { IconBookmark, IconHelp, IconPause } from './components/Icons';
 import { ListView } from './components/ListView';
 import { Sheet } from './components/Sheet';
 import { Styling } from './components/Styling';
+import { TrendDetail, TrendHome } from './components/Trends';
+import { TRENDS } from './data/trends';
 import { DevPanel, SyncBadge, Toasts } from './components/Status';
 
 export function App() {
@@ -53,7 +55,13 @@ export function App() {
               <span>보관함</span>
               <b className="nav-count">{saved.length}</b>
             </button>
-            <div className="top-center" />
+            <div className="top-center">
+              {TRENDS.length > 0 && (
+                <button className="nav-btn" onClick={() => go('trends')}>
+                  <span>트렌드</span>
+                </button>
+              )}
+            </div>
             <button className="nav-btn" onClick={() => go('held')} aria-label={`보류 목록 ${held.length}개`}>
               <IconPause size={18} />
               <span>보류</span>
@@ -86,6 +94,23 @@ export function App() {
           <div className="sync-slot">
             <SyncBadge sync={app.sync} />
           </div>
+          <Toasts undo={app.undo} error={app.error} />
+        </>
+      ) : route.view === 'trends' ? (
+        <>
+          <TrendHome savedCount={saved.length} onOpen={(id) => go('trend', id)} onSaved={() => go('saved')} onDeck={() => go('deck')} />
+          <Toasts undo={app.undo} error={app.error} />
+        </>
+      ) : route.view === 'trend' ? (
+        <>
+          <TrendDetail
+            trendId={route.trend ?? ''}
+            decisions={app.decisions}
+            outfit={app.outfit}
+            onBack={() => back('trends')}
+            onInfo={openSheet}
+            onSet={() => go('styling')}
+          />
           <Toasts undo={app.undo} error={app.error} />
         </>
       ) : route.view === 'styling' ? (

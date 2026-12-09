@@ -203,6 +203,15 @@ PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.7 PYTORCH_MPS_LOW_WATERMARK_RATIO=0.5 \
   수정: appStore.saveMeta를 결정 저장과 같은 직렬 체인(writeChain)에 넣어 flush()가 설정까지 기다리게 함,
   e2e helpers의 waitForSave(page)로 "유지되는지" 보는 새로고침 앞에서 기다림. 오프라인 "새로고침 직전 동작" 시험은 일부러 안 기다림.
 
+## 트렌드 첫 화면 + 세트 할인 (2026-12-09, 노트북)
+- 흐름: `#/trends`(트렌드 카드) → `#/trend/<id>`(카테고리 탭 + 상품 그리드, 북마크로 담기) → "세트 맞추기" → 코디 보드(이 트렌드에서 담은 옷으로 자동 배치)
+  → 2벌 이상이면 세트 할인가 표시 → "세트 구매 요청" = 요청 글 복사(Zalo에 붙여 넣기용, 복사 막히면 글 상자 표시).
+- 데이터: factory/trends.json(트렌드별 상품 id, setDiscountPercent, note) → publish_board.py가 catalog.json에 넣음(`--trends`, 없는 id는 뺌).
+  지금 trends.json은 **예시**(클래식블랑 상품, 할인 5%는 임시값). 대표가 정할 값: 세트 할인율·수수료율.
+- 트렌드가 있으면 `/`로 들어올 때 `#/trends`로 시작. 더미 카탈로그(e2e)는 트렌드가 없어 예전처럼 탐색부터 → 기존 테스트 영향 없음.
+- 크롤러: 2026-12 상세 이미지가 cafe24img.poxo.com 절대 주소로 바뀜 → crawl_cafe24.py detail_images()가 둘 다 처리.
+- 이 노트북(Windows) e2e: 첫 테스트 1~2개가 vite 첫 로딩이 느려 시간 초과로 가끔 실패(변경 전 코드에서도 같음). 나머지 통과.
+
 ## 공유 · 노트북 (2026-12-06)
 - `npm run share` (scripts/share.sh): `npm run build` → `vite preview` 4173 → cloudflared 무료 Quick Tunnel(*.trycloudflare.com) → 공유 주소 출력.
   완성본만 공개(개발 서버 아님), caffeinate로 잠자기 방지, 주소 만들기 실패 시 3번 재시도. Ctrl+C로 종료. 주소는 매번 바뀜.

@@ -1,17 +1,21 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
-export type View = 'deck' | 'saved' | 'held' | 'styling';
-export type Route = { view: View; sheet: string | null };
+export type View = 'deck' | 'saved' | 'held' | 'styling' | 'trends' | 'trend';
+export type Route = { view: View; sheet: string | null; trend: string | null };
 
 type HistState = { nav?: boolean; sheet?: string } | null;
 
-const HASH: Record<View, string> = { deck: '#/', saved: '#/saved', held: '#/held', styling: '#/styling' };
+const HASH: Record<Exclude<View, 'trend'>, string> = { deck: '#/', saved: '#/saved', held: '#/held', styling: '#/styling', trends: '#/trends' };
+const hashOf = (view: View, trend?: string) => (view === 'trend' ? `#/trend/${encodeURIComponent(trend ?? '')}` : HASH[view]);
 
 function read(): Route {
   const h = location.hash;
-  const view: View = h === '#/saved' ? 'saved' : h === '#/held' ? 'held' : h === '#/styling' ? 'styling' : 'deck';
   const st = history.state as HistState;
-  return { view, sheet: st?.sheet ?? null };
+  const sheet = st?.sheet ?? null;
+  if (h.startsWith('#/trend/')) return { view: 'trend', sheet, trend: decodeURIComponent(h.slice(8)) };
+  const view: View =
+    h === '#/saved' ? 'saved' : h === '#/held' ? 'held' : h === '#/styling' ? 'styling' : h === '#/trends' ? 'trends' : 'deck';
+  return { view, sheet, trend: null };
 }
 
 /**
@@ -32,9 +36,10 @@ export function useRoute() {
     };
   }, []);
 
-  const go = useCallback((view: View) => {
-    if (read().view === view) return;
-    history.pushState({ nav: true } satisfies HistState, '', HASH[view]);
+  const go = useCallback((view: View, trend?: string) => {
+    const cur = read();
+    if (cur.view === view && (view !== 'trend' || cur.trend === trend)) return;
+    history.pushState({ nav: true } satisfies HistState, '', hashOf(view, trend));
     setRoute(read());
   }, []);
 
@@ -47,7 +52,7 @@ export function useRoute() {
   }, []);
 
   /** 앱 안에서 쌓은 기록이면 뒤로, 아니면(직접 진입) 지정한 화면으로 교체 */
-  const back = useCallback((fallback: View) => {
+  const back = useCallback((fallback: Exclude<View, 'trend'>) => {
     if ((history.state as HistState)?.nav) history.back();
     else {
       history.replaceState(null, '', HASH[fallback]);

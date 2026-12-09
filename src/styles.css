@@ -735,3 +735,87 @@ button:disabled { cursor: default; opacity: 0.4; }
   .styling .picker { border-top: 0; border-left: 1px solid var(--line); overflow-y: auto; }
   .strip { flex-wrap: wrap; }
 }
+
+/* ── 한국 트렌드 ── */
+.trends { grid-row: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto; min-height: 0; min-width: 0; }
+.trends .list-head { padding-left: 16px; }
+.trends .list-head .icon-btn + h1 { margin-left: -6px; }
+.trends .list-head h1 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.trend-note { margin: 10px 16px 0; font-size: 13px; color: var(--muted); line-height: 1.45; }
+.trend-list {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: 14px 16px 16px;
+}
+.trend-card {
+  display: grid;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  text-align: left;
+}
+.trend-cover { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 4px; height: 190px; border-radius: 12px; overflow: hidden; }
+.trend-cover img { width: 100%; height: 100%; object-fit: cover; display: block; background: var(--surface-2); }
+.trend-cover img:first-child { grid-row: 1 / 3; }
+.trend-cover img:only-child { grid-column: 1 / 3; }
+.trend-body { display: grid; gap: 3px; padding: 0 4px 4px; }
+.trend-rank { font-size: 12px; font-weight: 800; color: var(--del); }
+.trend-title { font-size: 18px; font-weight: 800; }
+.trend-desc { font-size: 13px; color: var(--muted); line-height: 1.4; }
+.trend-meta { font-size: 12px; color: var(--muted); font-weight: 600; }
+.trend-all { justify-self: center; margin-bottom: calc(8px + env(safe-area-inset-bottom)); }
+
+.trend-detail { grid-template-rows: auto auto auto minmax(0, 1fr) auto; }
+.trend-detail .tabs { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border-bottom: 1px solid var(--line); margin-top: 6px; }
+.trend-grid {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 16px 12px;
+  padding: 14px 16px 16px;
+}
+.tg-item { position: relative; display: grid; gap: 6px; min-width: 0; }
+.tg-img { display: block; padding: 0; border: 0; border-radius: 14px; overflow: hidden; aspect-ratio: 3 / 4; background: var(--surface-2); }
+.tg-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tg-save {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #1c1a17;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+.tg-save.on { background: var(--save); color: #fff; }
+.tg-cap { display: grid; gap: 2px; font-size: 13px; min-width: 0; }
+.tg-title { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.trend-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+.trend-foot .btn { flex: none; white-space: nowrap; }
+.trend-foot .btn b { margin-left: 4px; }
+
+/* ── 세트 구매 요청 (코디 보드) ── */
+.set-request { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.set-request .btn { height: 40px; flex: none; }
+.set-done { margin: 0; font-size: 13px; color: var(--save); font-weight: 700; }
+.set-text { width: 100%; font: inherit; font-size: 12px; border: 1px solid var(--line); border-radius: 10px; padding: 8px; background: var(--surface); color: var(--text); }
+.board-total s { font-weight: 500; margin-right: 4px; }

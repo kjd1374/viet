@@ -5,6 +5,7 @@
 - 탐색(스와이프) 카드: 대표 이미지(main_<id>.jpg, 보통 모델 착용컷). 없으면 상품컷.
 - 코디 보드: 옷만 찍힌 상품컷(<id>.jpg).
 - 구매 정보의 착용 사진(참고용): 모델 착용컷(photos/<id>_N.jpg, crawl_cafe24.py가 모음).
+- 한국 트렌드(--trends, 기본 factory/trends.json): 트렌드별 상품 id 묶음과 세트 할인율. 카탈로그에 없는 id는 뺀다.
 - 사진은 긴 변 1200px 이하 JPEG로 줄여 넣는다. public/catalog 는 저장소에 올리지 않는다 (.gitignore).
 """
 
@@ -31,6 +32,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--items", required=True, type=Path)
     ap.add_argument("--out", type=Path, default=HERE.parent / "public" / "catalog")
+    ap.add_argument("--trends", type=Path, default=HERE / "trends.json", help="트렌드 파일 (없으면 트렌드 화면 없이 탐색부터)")
     a = ap.parse_args()
     items = json.loads(a.items.read_text(encoding="utf-8"))
     src_dir = a.items.parent
@@ -57,7 +59,20 @@ def main():
             **({"modelImageUrls": photos} if photos else {}),
             "isDummy": it.get("isDummy", True),
         })
-    (a.out / "catalog.json").write_text(json.dumps({"products": products}, ensure_ascii=False, indent=2), encoding="utf-8")
+    catalog = {"products": products}
+    if a.trends.exists():
+        tf = json.loads(a.trends.read_text(encoding="utf-8"))
+        ids = {p["id"] for p in products}
+        trends = []
+        for t in tf.get("trends", []):
+            keep = [i for i in t["productIds"] if i in ids]
+            if len(keep) < len(t["productIds"]):
+                print(f"  트렌드 '{t['title']}': 카탈로그에 없는 상품 {len(t['productIds']) - len(keep)}개 뺌")
+            if keep:
+                trends.append({**t, "productIds": keep})
+        catalog.update(trends=trends, setDiscountPercent=tf.get("setDiscountPercent", 0), trendNote=tf.get("note", ""))
+        print(f"트렌드 {len(trends)}개, 세트 할인 {tf.get('setDiscountPercent', 0)}%")
+    (a.out / "catalog.json").write_text(json.dumps(catalog, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"앱 카탈로그: 상품 {len(products)}개 → {a.out}")
 
 

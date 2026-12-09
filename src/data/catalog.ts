@@ -1,5 +1,6 @@
 import type { Category } from './figure';
 import { replaceCatalog, type Currency, type Product, type TradeType } from './products';
+import { replaceTrends } from './trends';
 
 /**
  * public/catalog/catalog.json 을 읽는다 (factory/publish_board.py 또는 예전 make_layers.py의 출력).
@@ -23,6 +24,9 @@ type CatalogFile = {
     layerUrl?: string;
     isDummy?: boolean;
   }[];
+  trends?: { id: string; title: string; desc?: string; productIds: string[] }[];
+  setDiscountPercent?: number;
+  trendNote?: string;
 };
 
 const CATEGORIES: Category[] = ['top', 'bottom', 'dress', 'outer'];
@@ -87,6 +91,16 @@ export async function loadCatalog(): Promise<'file' | 'dummy'> {
         label: json.model.label ?? 'AI 생성 모델 · 샘플 상품',
       },
     );
+    const ids = new Set(products.map((p) => p.id));
+    const trends = (Array.isArray(json.trends) ? json.trends : [])
+      .filter((t) => t && typeof t.id === 'string' && typeof t.title === 'string' && Array.isArray(t.productIds))
+      .map((t) => ({ id: t.id, title: t.title, desc: t.desc ?? '', productIds: t.productIds.filter((id) => ids.has(id)) }))
+      .filter((t) => t.productIds.length > 0);
+    const pct = json.setDiscountPercent;
+    replaceTrends(trends, {
+      percent: typeof pct === 'number' && pct > 0 && pct < 100 ? pct : 0,
+      note: json.trendNote ?? '',
+    });
     return 'file';
   } catch {
     return 'dummy';

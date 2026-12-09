@@ -3,6 +3,7 @@ import type { Category } from '../data/figure';
 import { formatPrice, PRODUCT_BY_ID, type Product } from '../data/products';
 import { store } from '../store/instance';
 import { takeOff, visibleLayers, wear, type Outfit } from '../store/outfit';
+import { SET_DEAL, shortTitle } from '../data/trends';
 import { IconBack } from './Icons';
 
 const TABS: { key: Category; label: string; empty: string }[] = [
@@ -56,6 +57,26 @@ export function Styling({ saved, outfit, onBack, onDeck, onInfo }: Props) {
   const slots: Category[] = [...(hasOuter ? (['outer'] as const) : []), ...(shown.has('dress') ? (['dress'] as const) : (['top', 'bottom'] as const))];
 
   const put = (p: Product) => store.setOutfit(wear(outfit, p));
+  const isSet = SET_DEAL.percent > 0 && worn.length >= SET_DEAL.minItems;
+  const setTotal = isSet ? Math.round((total * (100 - SET_DEAL.percent)) / 100) : total;
+  const money = (n: number) => (worn.length ? formatPrice({ ...worn[0], priceAmount: n }) : '');
+  const [requested, setRequested] = useState<'copied' | 'shown' | null>(null);
+  const requestText = [
+    `[세트 구매 요청] ${worn.length}벌`,
+    ...worn.map((p) => `- ${SLOT_LABEL[p.category]}: ${shortTitle(p.title)} (${p.id}) ${formatPrice(p)}`),
+    isSet ? `합계 ${money(total)} → 세트 ${SET_DEAL.percent}% 할인 ${money(setTotal)}` : `합계 ${money(total)}`,
+    '사이즈·색상: ',
+    '수량: ',
+  ].join('\n');
+  const request = async () => {
+    try {
+      await navigator.clipboard.writeText(requestText);
+      setRequested('copied');
+    } catch {
+      setRequested('shown'); // 복사가 막힌 환경(http 등) → 글을 보여 주고 직접 복사
+    }
+  };
+  useEffect(() => setRequested(null), [outfit]);
   const current = TABS.find((t) => t.key === tab)!;
   const items = byCat[tab];
   const slotId = outfit[tab] && savedIds.has(outfit[tab]!) ? outfit[tab] : null;
@@ -95,7 +116,7 @@ export function Styling({ saved, outfit, onBack, onDeck, onInfo }: Props) {
                   >
                     <img key={p.id} className="enter" src={boardImage(p)} alt="" draggable={false} />
                     <span className="board-cap">
-                      <span className="board-title">{p.title}</span>
+                      <span className="board-title">{shortTitle(p.title)}</span>
                       <b>{formatPrice(p)}</b>
                     </span>
                   </button>
@@ -113,8 +134,33 @@ export function Styling({ saved, outfit, onBack, onDeck, onInfo }: Props) {
                   + 아우터
                 </button>
               )}
-              {worn.length > 0 && <b className="board-total">합계 {formatPrice({ ...worn[0], priceAmount: total })}</b>}
+              {worn.length > 0 &&
+                (isSet ? (
+                  <span className="board-total">
+                    <s className="muted">{money(total)}</s> <b>세트 {money(setTotal)}</b>
+                  </span>
+                ) : (
+                  <b className="board-total">합계 {money(total)}</b>
+                ))}
             </div>
+            {worn.length > 0 && (
+              <div className="set-request">
+                <span className="muted small">
+                  {SET_DEAL.percent > 0 && !isSet
+                    ? `${SET_DEAL.minItems}벌 이상 세트로 요청하면 ${SET_DEAL.percent}% 할인`
+                    : '가격·재고는 요청 후 확인해서 확정돼요'}
+                </span>
+                <button className="btn btn-save" onClick={request}>
+                  {isSet ? '세트 구매 요청' : '구매 요청'}
+                </button>
+              </div>
+            )}
+            {requested === 'copied' && (
+              <p className="set-done" role="status">요청 내용을 복사했어요. 상담 채팅(Zalo)에 붙여 넣어 보내 주세요.</p>
+            )}
+            {requested === 'shown' && (
+              <textarea className="set-text" readOnly value={requestText} rows={worn.length + 4} onFocus={(e) => e.currentTarget.select()} />
+            )}
           </div>
 
           <div className="picker">
@@ -152,7 +198,7 @@ export function Styling({ saved, outfit, onBack, onDeck, onInfo }: Props) {
                       data-product-id={p.id}
                     >
                       <img src={boardImage(p)} alt="" width={60} height={80} />
-                      <span className="pick-title">{p.title}</span>
+                      <span className="pick-title">{shortTitle(p.title)}</span>
                     </button>
                   ))}
                 </>
